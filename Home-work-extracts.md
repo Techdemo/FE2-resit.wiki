@@ -6,13 +6,14 @@ These are some of the core concepts discussed during the frontend development cl
 - [ ]1. [Prototypes](#Prototypes) 
 - [ ]2. [Hoisting](#Hoisting)
 - [ ]3. [Asynchronous programming](#Asynchronous-programming)
-- [ ]4. [Closures](#closures)
-- [ ]5. [Context](#Context) 
-- [ ]6. [Scope](#Scope)
+- [ ]4. [Scope](#closures)
+- [ ]5. [Closures](#Context) 
+- [ ]6. [Context](#Scope)
 
 ## Prototypes
 ## Hoisting
 ## Asynchronous programming
+## Scope
 ## Closures
 
 Closures laat javascript developers code schrijven die beknopter is maar tevens ook netter om te lezen. Closures zijn een vaak voorkomende fenomeen in een codebase, ook al heeft de developer dit zelf niet door. 
@@ -37,4 +38,3 @@ showSong("Micheal Jacksong", "Billie Jean");
 De binnenste functie heeft niet alleen toegang tot de omringende variabelen maar ook tot de parameters. In het bovenstaande voorbeeld behoort `var nameArtist` tot de lexical scope van `function makeFullTitle`. Dan is er nog de global scope waar `var withTitle` zich in bevindt.
 
 ## Context
-## Scope
