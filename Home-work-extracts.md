@@ -4,7 +4,7 @@ These are some of the core concepts discussed during the frontend development cl
 
 ## Table of contents
 - [ ]1. [Prototypes](#Prototypes) 
-- [ ]2. [Hoisting](#Hoisting)
+- [X]2. [Hoisting](#Hoisting)
 - [ ]3. [Asynchronous programming](#Asynchronous-programming)
 - [ ]4. [Scope](#closures)
 - [X]5. [Closures](#Context) 
@@ -17,7 +17,7 @@ Hoisting vindt plaats wanneer variabel declaraties of functie declaraties bovena
 
 Wat belangrijk om te weten is dat Javascript, tijdens runtime, alle declaraties van variabelen en functies, sowieso verplaatst naar de bovenkant van de scope waar ze in staan. 
 
-```
+```js
 var a; // dit is de declaratie van een variabele
 a = 100 // hier wordt de variabale geassigned
 
@@ -27,7 +27,7 @@ var a = 100
 
 Wanneer we wat voorbeelden gaan bekijken wordt Hoisting vanzelf wat duidelijker. In het onderstaande voorbeeld zie je hoe een 'normale' situatie eruit zou zien. `var x` wordt bovenaan de global scope in shorthand gedeclareert en geassigned. De output van `console.log(x)` is vanzelfsprekend. 
 
-```
+```js
 var x = 100
 console.log(x)
 // output is 100
@@ -35,7 +35,7 @@ console.log(x)
 
 Hoisting stelt ons in staat om de variabele `x` te gebruiken voordat we hem hebben gedeclared. In het onderstaande voorbeeld maken we al gebruik van `x`, dat kan, wanneer we de variabele later in de code alsnog declaren. 
 
-```
+```js
 x = 100;
 console.log(x);
 var x;
@@ -44,7 +44,7 @@ var x;
 
 Waarom dit nog steeds werkt is dankzij hoisting. Javascript plaatst vanzelf `var x` naar de bovenkant van de code. Waardoor het dus zo uit gaat zien. 
 
-```
+```js
 var x;
 x = 100;
 console.log(x);
@@ -52,7 +52,7 @@ console.log(x);
 ```
 Een ding om te onthouden is dat javascript alleen de declaratie hoist. Niet de initialisatie. De output van de onderstaande code zo daarom anders zijn.
 
-```
+```js
 console.log(x)
 var x = 100;
 //output is undefined. 
@@ -70,7 +70,7 @@ Closures laat javascript developers code schrijven die beknopter is maar tevens 
 Een closure is een functie binnen in een functie, maar die wel toegang heeft tot de omringende functie variabelen. Een closure heeft drie verschillende niveau's hierin, ook wel genoemd de scope chain. De closure heeft toegang tot zijn eigen scope. Dus variabelen gedefineerd tussen zijn eigen brackets. Het heeft ook toegang tot de omringende variabelen (lexical scope) en het heeft toegang tot de global scope.
 
 Je kan heel simpel zelf een closure opzetten door een functie toe te voegen binnen in een andere functie. 
-```
+```js
 var withTitle = "with songtitle: "
 
 function showSong(artist, song) {
