@@ -62,7 +62,30 @@ de declaratie is er, maar op het moment dat console.log(x) runt, weet de code ni
 
 
 ## Asynchronous programming
+
+
 ## Scope
+
+De scope is de huidige context waarin code wordt uitgevoerd. Dit houdt in dat waardes en expressions te benaderen zijn of kunnen worden gereferenced binnen dezelfde context als waarbinnen zij worden uitgevoerd. door de scope wordt dus bepaald of deze waardes uberhaupt te benaderen zijn. Als waardes niet binnen de scope vallen zijn ze ook niet te benaderen. 
+
+Er zijn twee soorten scope (als je lexical scope niet meetelt, deze wordt behandeld in closures). De global scope en de local scope. Het soort scope bepaald dus of bepaalde waardes toegankelijk zijn. 
+
+Hieronder een voorbeeld van een global scope. De global scope stelt een variabele beschikbaar tot de gehele codebase. Vaak worden deze variabelen bovenaan het document gedeclareerd en worden niet omringd met brackets. 
+
+```js
+// var num bevindt zich in de global scope
+var num = 5
+
+function showNum(){
+// de global scope maakt var num beschikbaar, zelfs in de functie.
+   return num;
+}
+
+console.log(showNum())
+//output is 5
+```
+TO BE CONTINUED
+
 ## Closures
 
 Closures laat javascript developers code schrijven die beknopter is maar tevens ook netter om te lezen. Closures zijn een vaak voorkomende fenomeen in een codebase, ook al heeft de developer dit zelf niet door. 
