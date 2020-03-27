@@ -7,11 +7,60 @@ These are some of the core concepts discussed during the frontend development cl
 - [ ]2. [Hoisting](#Hoisting)
 - [ ]3. [Asynchronous programming](#Asynchronous-programming)
 - [ ]4. [Scope](#closures)
-- [ ]5. [Closures](#Context) 
+- [X]5. [Closures](#Context) 
 - [ ]6. [Context](#Scope)
 
 ## Prototypes
 ## Hoisting
+
+Hoisting vindt plaats wanneer variabel declaraties of functie declaraties bovenaan hun desbetreffende scope worden geplaatst tijdens runtime. Het stelt een developer in staat om variabelen of functies te gebruiken, voordat deze worden verklaard.
+
+Wat belangrijk om te weten is dat Javascript, tijdens runtime, alle declaraties van variabelen en functies, sowieso verplaatst naar de bovenkant van de scope waar ze in staan. 
+
+```
+var a; // dit is de declaratie van een variabele
+a = 100 // hier wordt de variabale geassigned
+
+// oftwel in shorthand 
+var a = 100
+```
+
+Wanneer we wat voorbeelden gaan bekijken wordt Hoisting vanzelf wat duidelijker. In het onderstaande voorbeeld zie je hoe een 'normale' situatie eruit zou zien. `var x` wordt bovenaan de global scope in shorthand gedeclareert en geassigned. De output van `console.log(x)` is vanzelfsprekend. 
+
+```
+var x = 100
+console.log(x)
+// output is 100
+```
+
+Hoisting stelt ons in staat om de variabele `x` te gebruiken voordat we hem hebben gedeclared. In het onderstaande voorbeeld maken we al gebruik van `x`, dat kan, wanneer we de variabele later in de code alsnog declaren. 
+
+```
+x = 100;
+console.log(x);
+var x;
+// output is 100
+```
+
+Waarom dit nog steeds werkt is dankzij hoisting. Javascript plaatst vanzelf `var x` naar de bovenkant van de code. Waardoor het dus zo uit gaat zien. 
+
+```
+var x;
+x = 100;
+console.log(x);
+// output is 100
+```
+Een ding om te onthouden is dat javascript alleen de declaratie hoist. Niet de initialisatie. De output van de onderstaande code zo daarom anders zijn.
+
+```
+console.log(x)
+var x = 100;
+//output is undefined. 
+```
+
+de declaratie is er, maar op het moment dat console.log(x) runt, weet de code niet welke waarde `var x` heeft.
+
+
 ## Asynchronous programming
 ## Scope
 ## Closures
