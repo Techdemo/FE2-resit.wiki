@@ -6,7 +6,7 @@ These are some of the core concepts discussed during the frontend development cl
 - [ ]1. [Prototypes](#Prototypes) 
 - [X]2. [Hoisting](#Hoisting)
 - [ ]3. [Asynchronous programming](#Asynchronous-programming)
-- [ ]4. [Scope](#closures)
+- [X]4. [Scope](#closures)
 - [X]5. [Closures](#Context) 
 - [ ]6. [var,let&const](#var, let&const)
 - [ ]7. [Context](#Scope)
