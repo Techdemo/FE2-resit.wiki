@@ -3,15 +3,11 @@
 These are some of the core concepts discussed during the frontend development classes.
 
 ## Table of contents
-- [ ]1. [Prototypes](#Prototypes) 
-- [X]2. [Hoisting](#Hoisting)
-- [ ]3. [Asynchronous programming](#Asynchronous-programming)
-- [X]4. [Scope](#closures)
-- [X]5. [Closures](#Context) 
-- [ ]6. [var,let&const](#var, let&const)
-- [ ]7. [Context](#Scope)
+- [X]1. [Hoisting](#Hoisting)
+- [X]2. [Scope](#closures)
+- [X]3. [Closures](#Context) 
+- [ ]4. [Context](#Scope)
 
-## Prototypes
 ## Hoisting
 
 Hoisting vindt plaats wanneer variabel declaraties of functie declaraties bovenaan hun desbetreffende scope worden geplaatst tijdens runtime. Het stelt een developer in staat om variabelen of functies te gebruiken, voordat deze worden verklaard.
@@ -60,10 +56,6 @@ var x = 100;
 ```
 
 de declaratie is er, maar op het moment dat console.log(x) runt, weet de code niet welke waarde `var x` heeft.
-
-
-## Asynchronous programming
-
 
 ## Scope
 
@@ -135,8 +127,5 @@ showSong("Micheal Jacksong", "Billie Jean");
 ``` 
 
 De binnenste functie heeft niet alleen toegang tot de omringende variabelen maar ook tot de parameters. In het bovenstaande voorbeeld behoort `var nameArtist` tot de lexical scope van `function makeFullTitle`. Dan is er nog de global scope waar `var withTitle` zich in bevindt.
-
-##Var, let & const 
-
 
 ## Context
