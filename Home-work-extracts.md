@@ -8,7 +8,8 @@ These are some of the core concepts discussed during the frontend development cl
 - [ ]3. [Asynchronous programming](#Asynchronous-programming)
 - [ ]4. [Scope](#closures)
 - [X]5. [Closures](#Context) 
-- [ ]6. [Context](#Scope)
+- [ ]6. [var,let&const](#var, let&const)
+- [ ]7. [Context](#Scope)
 
 ## Prototypes
 ## Hoisting
@@ -70,7 +71,7 @@ De scope is de huidige context waarin code wordt uitgevoerd. Dit houdt in dat wa
 
 Er zijn twee soorten scope (als je lexical scope niet meetelt, deze wordt behandeld in closures). De global scope en de local scope. Het soort scope bepaald dus of bepaalde waardes toegankelijk zijn. 
 
-Hieronder een voorbeeld van een global scope. De global scope stelt een variabele beschikbaar tot de gehele codebase. Vaak worden deze variabelen bovenaan het document gedeclareerd en worden niet omringd met brackets. 
+Hieronder een voorbeeld van een global scope. De global scope stelt een variabele beschikbaar tot de gehele window. Oftewel, de variabele is toegankelijk vanuit het gehele stuk code. Vaak worden deze variabelen bovenaan het document gedeclareerd en worden niet omringd met brackets. 
 
 ```js
 // var num bevindt zich in de global scope
@@ -84,7 +85,33 @@ function showNum(){
 console.log(showNum())
 //output is 5
 ```
-TO BE CONTINUED
+
+De local scope is iets anders. Als we de variabele `var num` verplaatsen naar de function body van `function showNum` en de volgende code block uitvoeren, geeft het ons een andere output. 
+
+```
+function showNum(){
+ var num = 5
+ return num;
+}
+
+console.log(num);
+// output is ReferenceError: num is not defined
+
+```
+Je ziet dat `var num` een error teruggeeft. Dat komt omdat we de variabele hebben verplaatst naar de function body. Daarmee valt de variabele niet meer in de global scope maar in de local scope van `function showNum`.
+Wanneer `var num` in de global scope zou staan, had onze `console.log(num)` een geldige output gegeven en geen error. Hoe kunnen we dit aanpassen? 
+
+```
+function showNum(){
+ var num = 5
+ return num; 
+}
+
+console.log(showNum())
+// output is 5
+```
+
+We loggen nu de uitkomst van de functie in plaats van de variabele zelf. Dit kan omdat de functie wel toegang heeft tot de variabele die in zijn eigen local scope staat. Dus kan de functie de variabele teruggeven wanneer we de functie aanroepen.
 
 ## Closures
 
@@ -108,5 +135,8 @@ showSong("Micheal Jacksong", "Billie Jean");
 ``` 
 
 De binnenste functie heeft niet alleen toegang tot de omringende variabelen maar ook tot de parameters. In het bovenstaande voorbeeld behoort `var nameArtist` tot de lexical scope van `function makeFullTitle`. Dan is er nog de global scope waar `var withTitle` zich in bevindt.
+
+##Var, let & const 
+
 
 ## Context
