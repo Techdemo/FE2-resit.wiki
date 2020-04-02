@@ -107,6 +107,10 @@ We loggen nu de uitkomst van de functie in plaats van de variabele zelf. Dit kan
 
 ## Closures
 
+TODO: wat zijn omringende functie variabelen. Waarom niet ander soort variabelen
+TODO: Explicieter benoemen wat je bedoeld met die verschillende niveau's
+
+
 Closures laat javascript developers code schrijven die beknopter is maar tevens ook netter om te lezen. Closures zijn een vaak voorkomende fenomeen in een codebase, ook al heeft de developer dit zelf niet door. 
 
 Een closure is een functie binnen in een functie, maar die wel toegang heeft tot de omringende functie variabelen. Een closure heeft drie verschillende niveau's hierin, ook wel genoemd de scope chain. De closure heeft toegang tot zijn eigen scope. Dus variabelen gedefineerd tussen zijn eigen brackets. Het heeft ook toegang tot de omringende variabelen (lexical scope) en het heeft toegang tot de global scope.
