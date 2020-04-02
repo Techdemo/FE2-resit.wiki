@@ -133,3 +133,7 @@ showSong("Micheal Jacksong", "Billie Jean");
 De binnenste functie heeft niet alleen toegang tot de omringende variabelen maar ook tot de parameters. In het bovenstaande voorbeeld behoort `var nameArtist` tot de lexical scope van `function makeFullTitle`. Dan is er nog de global scope waar `var withTitle` zich in bevindt.
 
 ## Context
+
+- this
+- de context waarin iets wordt aangeroepen
+- wat voor de prototype staat.
