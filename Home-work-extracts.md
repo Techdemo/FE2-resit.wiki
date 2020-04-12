@@ -133,7 +133,9 @@ showSong("Micheal Jacksong", "Billie Jean");
 De binnenste functie heeft niet alleen toegang tot de omringende variabelen maar ook tot de parameters. In het bovenstaande voorbeeld behoort `var nameArtist` tot de lexical scope van `function makeFullTitle`. Dan is er nog de global scope waar `var withTitle` zich in bevindt.
 
 ## Context
+Context is wellicht een van de meest abstracte begrippen in dit lijstje van 'core javascript concepten'. 
+Objecten en Methods beslaan een enorm groot deel van waar Javascript uit bestaat. Om context te begrijpen is het belangrijk om dit in te zien. Methods kunnen we zien als functies die onderdeel zijn van een object. Dus wanneer een functie een onderdeel is van een object, noemen we die functie een method. Een method valt binnen de context van het desbetreffende object. Wanneer een functie geen onderdeel is van een object, noemen we dat een regular function. Maar dan nog is deze function onderdeel van het Window Object.  
 
-- this
-- de context waarin iets wordt aangeroepen
-- wat voor de prototype staat.
+Context refereert dus naar het object waar de functie tot behoort. Wanneer je het over Context hebt, heb je tevens vaak over het keyword "This". Iedere functie heeft tijdens de uitvoering van de functie, een referentie naar zijn huidige 'execution context'. "This" is een referentie naar het object waar de method/function onder valt. 
+
+
