@@ -6,7 +6,12 @@ These are some of the core concepts discussed during the frontend development cl
 - [X]1. [Hoisting](#Hoisting)
 - [X]2. [Scope](#closures)
 - [X]3. [Closures](#Context) 
-- [ ]4. [Context](#Scope)
+- [X]4. [Context](#Scope)
+
+- [ ]1. Eigen code hoisting voorbeeld
+- [ ]2. Eigen code scope voorbeeld
+- [ ]3. Eigen code closures voorbeeld
+- [ ]4. Eigen code Context voorbeeld
 
 ## Hoisting
 
@@ -134,8 +139,48 @@ De binnenste functie heeft niet alleen toegang tot de omringende variabelen maar
 
 ## Context
 Context is wellicht een van de meest abstracte begrippen in dit lijstje van 'core javascript concepten'. 
-Objecten en Methods beslaan een enorm groot deel van waar Javascript uit bestaat. Om context te begrijpen is het belangrijk om dit in te zien. Methods kunnen we zien als functies die onderdeel zijn van een object. Dus wanneer een functie een onderdeel is van een object, noemen we die functie een method. Een method valt binnen de context van het desbetreffende object. Wanneer een functie geen onderdeel is van een object, noemen we dat een regular function. Maar dan nog is deze function onderdeel van het Window Object.  
+Objecten en Methods beslaan een enorm groot deel van waar Javascript uit bestaat. Om context te begrijpen is het belangrijk om dit in te zien. Wanneer een functie een onderdeel is van een object, noemen we die functie een method. Een method valt binnen de context van het desbetreffende object. Wanneer een functie geen onderdeel is van een object, noemen we dat een regular function. Maar dan nog is deze function onderdeel van het Window Object.  
 
 Context refereert dus naar het object waar de functie tot behoort. Wanneer je het over Context hebt, heb je tevens vaak over het keyword "This". Iedere functie heeft tijdens de uitvoering van de functie, een referentie naar zijn huidige 'execution context'. "This" is een referentie naar het object waar de method/function onder valt. 
 
+Met wat voorbeelden wordt het concept duidelijker. 
 
+```js
+// methods in objecten
+const movie = {
+ title: "Braveheart",
+ play() {
+  console.log(this);
+ }
+};
+
+movie.play();
+//output is {title: "Braveheart", play: f}
+```
+In het bovenstaande voorbeeld refereert This naar het movie object. De functie waarin `This` gelogged wordt is een method van het object `const movie`. De context refereert in dit geval naar `const movie`. 
+Wanneer je als developer leert om Context in je eigen voordeel in te zetten, kun je code schrijven die veel leesbaarder is. Regular functions en het 'new' keyword kunnen ons hierbij helpen. 
+
+```js 
+function movie(){
+ console.log(this)
+}
+
+movie();
+// output is het Window object
+```
+In het bovenstaande voorbeeld zie je hoe een regular function niet meer binnen de context van het Movie object valt. De functie staat in de global scope en wanneer we This loggen is de output dan ook het Window object van de browser. 
+Met de 'new' keyword kunnen we efficient een nieuw object aanmaken en This toepassen binnen een constructor functie om het object properties toe te wijzen die we als parameters.
+
+```js
+// conventie verteld ons dat constructor functies met een hoofdletter worden geschreven
+function Movie(title){
+ this.title = title
+ console.log(this)
+}
+
+const m = new Movie('Braveheart') 
+//output is Video {title: "Braveheart"}
+```
+Het gebruik van `new` geeft ons een nieuw leeg object. function Movie is een constructor functie en door This in deze constructor te zetten, refereren we naar het nieuwe leeg Movie object. Met `this.title = title` voegen we de property `title` toe aan het nieuw lege Movie object. De constructor functie opereert nu binnen de context van het nieuwe Movie object. 
+Waarom is dit vet? In dit voorbeeld gaat het om 1 film. Maar wat nou als er 1000 films zijn waarbij we voor elke film een nieuw object moeten aanmaken. Dan kunnen we voor elke film `new Movie()` schrijven, met daarin de benodigde parameters. function Movie geeft ons dan netjes een film object terug. 
+Tevens kunnen we het slim toepassen van Context nog verder door trekken door een Inheritance tree op te stellen. 
