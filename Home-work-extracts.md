@@ -14,10 +14,10 @@ These are some of the core concepts discussed during the frontend development cl
 
 - [X]4. [Context](#Scope)
 
-- [ ]1. Eigen code hoisting voorbeeld
-- [ ]2. Eigen code scope voorbeeld
+- [X]1. Eigen code hoisting voorbeeld
+- [X]2. Eigen code scope voorbeeld
 - [ ]3. Eigen code closures voorbeeld
-- [ ]4. Eigen code Context voorbeeld
+- [ ]4. Eigen code context voorbeeld
 
 ## Hoisting
 
@@ -95,7 +95,9 @@ function sanitize(){
 
 De scope is de huidige context waarin code wordt uitgevoerd. Dit houdt in dat waardes en expressions te benaderen zijn of kunnen worden gereferenced binnen dezelfde context als waarbinnen zij worden uitgevoerd. door de scope wordt dus bepaald of deze waardes uberhaupt te benaderen zijn. Als waardes niet binnen de scope vallen zijn ze ook niet te benaderen. 
 
-Er zijn twee soorten scope (als je lexical scope niet meetelt, deze wordt behandeld in closures). De global scope en de local scope. Het soort scope bepaald dus of bepaalde waardes toegankelijk zijn. 
+Er zijn drie soorten scope De global scope, block scope en de local scope. Het soort scope bepaald dus of, waar en hoe bepaalde waardes toegankelijk zijn. 
+De global scope betekend dat de variabele toegankelijk is over het gehele script en window. Function scope is beperkt tot de binnenkant van de functie waar de variabele wordt gedeclared. Maar ook zogenaamde child scopes zoals functions die genest zijn. Variabelen in de function scope zijn niet toegankelijk buiten de functie waarin ze gedeclared worden. 
+Block level scope wordt nog verder gelimiteerd tot de statement of expression waarin de variabele wordt gedeclared. Of nog simpelere gezegd; tussen de open `{` en sluitende `}`. 
 
 Hieronder een voorbeeld van een global scope. De global scope stelt een variabele beschikbaar tot de gehele window. Oftewel, de variabele is toegankelijk vanuit het gehele stuk code. Vaak worden deze variabelen bovenaan het document gedeclareerd en worden niet omringd met brackets. 
 
@@ -114,7 +116,7 @@ console.log(showNum())
 
 De local scope is iets anders. Als we de variabele `var num` verplaatsen naar de function body van `function showNum` en de volgende code block uitvoeren, geeft het ons een andere output. 
 
-```
+```js
 function showNum(){
  var num = 5
  return num;
@@ -127,7 +129,7 @@ console.log(num);
 Je ziet dat `var num` een error teruggeeft. Dat komt omdat we de variabele hebben verplaatst naar de function body. Daarmee valt de variabele niet meer in de global scope maar in de local scope van `function showNum`.
 Wanneer `var num` in de global scope zou staan, had onze `console.log(num)` een geldige output gegeven en geen error. Hoe kunnen we dit aanpassen? 
 
-```
+```js
 function showNum(){
  var num = 5
  return num; 
@@ -138,6 +140,40 @@ console.log(showNum())
 ```
 
 We loggen nu de uitkomst van de functie in plaats van de variabele zelf. Dit kan omdat de functie wel toegang heeft tot de variabele die in zijn eigen local scope staat. Dus kan de functie de variabele teruggeven wanneer we de functie aanroepen.
+
+Wil je scope toepassen in je eigen code kan ik aanraden om ook het verschil tussen _var_, _let_ & _const_ te kennen. Een _Var_ kan in zowel de global scope of de function scope worden geplaatst, maar zal je nooit een block level scope bieden. Dit is waar _Let_ zijn intreden doet. Wanneer je een variabele aanduidt met `let num = 5` ipv `var num = 5`, geef je `num` een block level scope. De variabele is dus alleen toegankelijk binnen zijn eigen statement waarin de variabele gedeclared wordt. 
+_const_ heeft net als _let_ een eigen block scope, echter komt _const_ met 2 speciale karakter eigenschap.
+_const_ is bedoeld voor variabelen die als constante kunnen worden beschouwd. Wanneer een variabele met const wordt gedeclared kan hij niet meer gereassigned worden. Dit geeft de variabele een soort laag van bescherming. Echter, is het belangrijk om te beseffen dat de waardes van Const wel kunnen worden aangepast. Dit is met name het geval wanneer Const als een object aanduiding wordt gebruikt. 
+
+```js
+const bird = {
+ name: 'Pigeon', 
+ color: 'white'
+}; 
+
+bird = {
+ name: 'Parrot'
+ color: 'yellow'
+}
+
+//output is 
+Uncaught TypeError: Assignment to constant variable.
+Object{name: 'Pigeon',  color: 'white'}
+Object{name: 'Parrot', color: 'yellow'}
+
+// dit komt omdat de keys van een object niet beschermd worden door het gebruik van const
+``` 
+
+### Scope in eigen code 
+In mijn [code](https://github.com/Techdemo/FE2-resit/blob/master/public/js/index.js#L2) heb ik `const cardList` in de global scope geplaatst. Aangezien dit een variabele is die ik vaak gebruik in de rest van mijn code besloot ik deze in de global scope te plaatsen. Zo heeft iedere functie in mijn code toegang tot deze variabele. Het is natuurlijk niet echt aan te raden om een variabele in de global scope te plaatsen. Hoewel het in deze simpele codebase prima kan, is het in de praktijk niet aan te raden om variabelen in de global scope te plaatsen.
+- Je kan de naam van de variabele niet meer gebruiken in de rest van je codebase. 
+- Wanneer je variabele in de global scope plaatst, zal deze variabele resources van je browser blijven gebruiken zolang de browser gebruik maakt van de website. De variabele bestaat namelijk altijd. In tegenstelling tot variabelen die zich in de local scope  van een functie bevinden. Deze variabele bestaan alleen zolang de functie op de stack ligt.
+
+Variabelen in de global scope zijn ook vatbaar voor onbedoelde veranderingen van hun waardes. Om dit probleem in te dekken heb ik besloten om geen `var` te gebruiken maar `const`. 
+
+Verder maak ik gebruik van de block scope die `const` met zich meebrengt. Daardoor kan ik de naam _markup_ meerdere keren gebruiken in [mijn script](https://github.com/Techdemo/FE2-resit/blob/master/public/js/index.js#L32). Bij het fetchen van een api gebruik ik `let data` om mijn response mee aan te duiden. De naam `data` is een persoonlijke conventie geworden om responses van api's mee aan te duiden. Doordat ik `let` gebruik binnen de function scope kan ik data meerdere keren gebruiken in mijn document.  
+
+
 
 ## Closures
 
