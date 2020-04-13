@@ -3,9 +3,15 @@
 These are some of the core concepts discussed during the frontend development classes.
 
 ## Table of contents
-- [X]1. [Hoisting](#Hoisting)
-- [X]2. [Scope](#closures)
-- [X]3. [Closures](#Context) 
+* [Hoisting](#Hoisting)
+* [Hoisting in eigen code](#Hoisting-in-eigen-code)
+* [Scope](#Scope)
+* [Scope in eigen code](#Scope-in-eigen-code)
+* [Closures](#Closures)
+* [Closures in eigen code](#Closures-in-eigen-code)
+* [Closures](#Closures)
+* [Closures in eigen code](#Closures-in-eigen-code)
+
 - [X]4. [Context](#Scope)
 
 - [ ]1. Eigen code hoisting voorbeeld
@@ -35,7 +41,7 @@ console.log(x)
 // output is 100
 ```
 
-Hoisting stelt ons in staat om de variabele `x` te gebruiken voordat we hem hebben gedeclared. In het onderstaande voorbeeld maken we al gebruik van `x`, dat kan, wanneer we de variabele later in de code alsnog declaren. 
+Hoisting stelt ons in staat om de variabele `x` te gebruiken voordat we hem hebben geassigned. In het onderstaande voorbeeld maken we al gebruik van `x`, dat kan, wanneer we de variabele later in de code alsnog declaren. 
 
 ```js
 x = 100;
@@ -61,6 +67,29 @@ var x = 100;
 ```
 
 de declaratie is er, maar op het moment dat console.log(x) runt, weet de code niet welke waarde `var x` heeft.
+
+### Hoisting in eigen code
+
+In mijn eigen code heb ik ook Hoisting toegepast. De code is [hier](https://github.com/Techdemo/FE2-resit/blob/master/public/js/index.js#L134) te vinden. 
+Onderaan mijn Javascript document heb ik wat functies geschreven die ik hergebruik. Dit zijn functies die kleine handelingen verrichten op mijn DOM, maar geen grote ingrijpende invloed uitoefenen op mijn codebase. Vaak doe ik dit om de leesbaarheid van mijn code te verbeteren. 
+
+Wat je ziet is dat de function call `loader();` of `sanitize()` eerder wordt geplaatst in het document. Oftewel, we declaren onze functie voordat de functies daadwerkelijke geassigned worden. Door Hoisting is het wel mogelijk om onze code op deze manier te schrijven. 
+
+```js
+// functions loader en sanitize worden in de bovenstaande code ook gecalled.
+
+function loader() {
+  //sanitize kunnen we hier callen 
+  sanitize()
+  const markup =
+    `<div class="loader">Loading..</div>`
+  cardList.insertAdjacentHTML("afterbegin", markup)
+}
+//sanitize wordt hier pas geassigned. Door hoisting kunnen we dit zo schrijven. 
+function sanitize(){
+  cardList.innerHTML = ''
+}
+```
 
 ## Scope
 
