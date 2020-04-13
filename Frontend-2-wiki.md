@@ -180,10 +180,13 @@ Verder maak ik gebruik van de block scope die `const` met zich meebrengt. Daardo
 TODO: wat zijn omringende functie variabelen. Waarom niet ander soort variabelen
 TODO: Explicieter benoemen wat je bedoeld met die verschillende niveau's
 
+A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In other words, a closure gives you access to an outer function's scope from an inner function.
 
-Closures laat javascript developers code schrijven die beknopter is maar tevens ook netter om te lezen. Closures zijn een vaak voorkomende fenomeen in een codebase, ook al heeft de developer dit zelf niet door. 
+Wanneer code in Javascript wordt uitgevoerd, is de omgeving waarin specifieke stukken code worden uitgevoerd zeer belangrijk. Zoals al eerder besproken hebben we de Scope tot onze beschikking om te bepalen in welke omgeving code wordt uitgevoerd. 
+Een closure is een functie binnen in een functie, maar die wel toegang heeft tot zijn omringende variabelen. Met omringende variabelen bedoel ik de variabelen en parameters binnen de parent-function.
 
-Een closure is een functie binnen in een functie, maar die wel toegang heeft tot de omringende functie variabelen. Een closure heeft drie verschillende niveau's hierin, ook wel genoemd de scope chain. De closure heeft toegang tot zijn eigen scope. Dus variabelen gedefineerd tussen zijn eigen brackets. Het heeft ook toegang tot de omringende variabelen (lexical scope) en het heeft toegang tot de global scope.
+Als we kijken naar een function genest in een function, een parent en een child bij wijze van spreke. De child function heeft toegang tot zijn eigen variabelen binnen zijn eigen scope. Maar, deze child function heeft ook toegang tot alle variabelen die in de scope van zijn parent staan. 
+Dus variabelen gedefineerd tussen de brackets van de child alswel tussen de brackets van de parent. Wanneer
 
 Je kan heel simpel zelf een closure opzetten door een functie toe te voegen binnen in een andere functie. 
 ```js
@@ -201,6 +204,30 @@ showSong("Micheal Jacksong", "Billie Jean");
 ``` 
 
 De binnenste functie heeft niet alleen toegang tot de omringende variabelen maar ook tot de parameters. In het bovenstaande voorbeeld behoort `var nameArtist` tot de lexical scope van `function makeFullTitle`. Dan is er nog de global scope waar `var withTitle` zich in bevindt.
+
+Een nog beter voorbeeld
+
+```js
+function startUpTimer(){
+ let timer1 = document.getElementById('timer1');
+ let timer2 = document.getElementById('timer2');
+
+ createTimer(timer1, 500)
+ createTimer(timer2, 750)
+}
+
+function createTimer(id, time){
+ var counter = 0;
+ setInterval(timeIt, time)
+ function timeIt(){
+  id.innerHTML(counter);
+  counter++
+ }
+}
+
+startUpTimer()
+```
+In het bovenstaande voorbeeld zorgt `startUpTimer()` er voor dat er twee timers in de DOM beginnen met het optellen van een counter variabelen. De functie `createTimer()` wordt namelijk twee keer gecalled. Je zou verwachten dat dit niet kan, twee dezelfde dom elementen die apart en zelfstandig van elkaar optellen met een setInterval. Met behulp van Closure is dit dus wel mogelijk. Elke `CreateTimer(id, time)` heeft zijn eigen parameters die toegankelijk zijn voor `timeIt()`. Maar alleen toegankelijk binnen zijn eigen createTimer() functie. Door closure blijft `var counter = 0;` alleen beschikbaar binnen de scope van createTimer() en bevindt zich in de lexical scope van `timeIt()`
 
 ## Context
 Context is wellicht een van de meest abstracte begrippen in dit lijstje van 'core javascript concepten'. 
