@@ -275,4 +275,15 @@ const m = new Movie('Braveheart')
 ```
 Het gebruik van `new` geeft ons een nieuw leeg object. function Movie is een constructor functie en door This in deze constructor te zetten, refereren we naar het nieuwe leeg Movie object. Met `this.title = title` voegen we de property `title` toe aan het nieuw lege Movie object. De constructor functie opereert nu binnen de context van het nieuwe Movie object. 
 Waarom is dit vet? In dit voorbeeld gaat het om 1 film. Maar wat nou als er 1000 films zijn waarbij we voor elke film een nieuw object moeten aanmaken. Dan kunnen we voor elke film `new Movie()` schrijven, met daarin de benodigde parameters. function Movie geeft ons dan netjes een film object terug. 
-Tevens kunnen we het slim toepassen van Context nog verder door trekken door een Inheritance tree op te stellen. 
+Tevens kunnen we het slim toepassen van Context nog verder door trekken door een Inheritance tree op te stellen.
+
+### Context in mijn eigen code. 
+In de eerste instantie had ik een beetje moeite om Context te herkennen en toe te passen in mijn eigen code. Maar ik besloot om dit toe te passen in het renderen van mijn Mealcards. Voor elke maaltijd die ik wel in de DOM wil plaatsen na het fetchen van de api, maak ik een nieuw leeg object aan. [Hiervoor](https://github.com/Techdemo/FE2-resit/blob/master/public/js/index.js#L73) gebruik ik het keyword 'New'. 
+
+Voor dit object heb ik een method genaamd `Meal`. Met behulp van destructering haal ik alle properties die ik wil gebruiken uit het originele response meal object. Binnen zijn execution context wordt er markup opgesteld. [hier](https://github.com/Techdemo/FE2-resit/blob/master/public/js/index.js#L129) 
+
+Daarna, voeg ik een constructor functie toe aan het Meal object die er voor moet zorgen dat de markup daadwerkelijk aan de DOM wordt toegevoegd genaamd `render()`. Wellicht is dit niet de meest elegante manier om dit op deze manier op te lossen. Echter, ik vond het wel heel interessant om door middel van deze code uit te vinden wat `This` nou precies doet. Ook heb ik nu een veel beter idee van hoe je keywords kan gebruiken om leesbaardere code te schrijven. 
+
+
+
+ 
