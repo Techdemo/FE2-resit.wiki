@@ -12,13 +12,6 @@ These are some of the core concepts discussed during the frontend development cl
 * [Closures](#Closures)
 * [Closures in eigen code](#Closures-in-eigen-code)
 
-- [X]4. [Context](#Scope)
-
-- [X]1. Eigen code hoisting voorbeeld
-- [X]2. Eigen code scope voorbeeld
-- [ ]3. Eigen code closures voorbeeld
-- [ ]4. Eigen code context voorbeeld
-
 ## Hoisting
 
 Hoisting vindt plaats wanneer variabel declaraties of functie declaraties bovenaan hun desbetreffende scope worden geplaatst tijdens runtime. Het stelt een developer in staat om variabelen of functies te gebruiken, voordat deze worden verklaard.
