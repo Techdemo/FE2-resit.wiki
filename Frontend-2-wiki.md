@@ -177,11 +177,6 @@ Verder maak ik gebruik van de block scope die `const` met zich meebrengt. Daardo
 
 ## Closures
 
-TODO: wat zijn omringende functie variabelen. Waarom niet ander soort variabelen
-TODO: Explicieter benoemen wat je bedoeld met die verschillende niveau's
-
-A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In other words, a closure gives you access to an outer function's scope from an inner function.
-
 Wanneer code in Javascript wordt uitgevoerd, is de omgeving waarin specifieke stukken code worden uitgevoerd zeer belangrijk. Zoals al eerder besproken hebben we de Scope tot onze beschikking om te bepalen in welke omgeving code wordt uitgevoerd. 
 Een closure is een functie binnen in een functie, maar die wel toegang heeft tot zijn omringende variabelen. Met omringende variabelen bedoel ik de variabelen en parameters binnen de parent-function.
 
@@ -227,7 +222,12 @@ function createTimer(id, time){
 
 startUpTimer()
 ```
-In het bovenstaande voorbeeld zorgt `startUpTimer()` er voor dat er twee timers in de DOM beginnen met het optellen van een counter variabelen. De functie `createTimer()` wordt namelijk twee keer gecalled. Je zou verwachten dat dit niet kan, twee dezelfde dom elementen die apart en zelfstandig van elkaar optellen met een setInterval. Met behulp van Closure is dit dus wel mogelijk. Elke `CreateTimer(id, time)` heeft zijn eigen parameters die toegankelijk zijn voor `timeIt()`. Maar alleen toegankelijk binnen zijn eigen createTimer() functie. Door closure blijft `var counter = 0;` alleen beschikbaar binnen de scope van createTimer() en bevindt zich in de lexical scope van `timeIt()`
+In het bovenstaande voorbeeld zorgt `startUpTimer()` er voor dat er twee timers in de DOM beginnen met het optellen van een counter variabelen. De functie `createTimer()` wordt namelijk twee keer gecalled. Je zou verwachten dat dit niet kan, twee dezelfde dom elementen die apart en zelfstandig van elkaar optellen met een setInterval. Met behulp van Closure is dit dus wel mogelijk. Elke `CreateTimer(id, time)` heeft zijn eigen parameters die toegankelijk zijn voor `timeIt()`. Maar alleen toegankelijk binnen zijn eigen createTimer() functie. Door closure blijft `var counter = 0;` alleen beschikbaar binnen de scope van createTimer() en bevindt zich in de lexical scope van `timeIt()`. 
+
+### Closure in mijn eigen code
+In mijn code heb ik een andere vorm van een closure gevonden. De `forEach()` method maakt ook eigen closures per array element. Dat is [hier](https://github.com/Techdemo/FE2-resit/blob/master/public/js/index.js#L107) te zien. 
+Per `entry` element wordt er een functie uitgevoerd die we meegeven in de `forEach()`. Binnen deze function scope worden er methods uitgevoerd specifiek aan de entry waarover gelooped wordt. Ten slotte heeft `unobserve()` toegang tot de lexical scope van de forEach(), de intersection observer api. 
+
 
 ## Context
 Context is wellicht een van de meest abstracte begrippen in dit lijstje van 'core javascript concepten'. 
